@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>All JavaScript Display Functions</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 800px;
+        margin: 20px auto;
+        padding: 0 15px;
+        line-height: 1.5;
+      }
+      section {
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 15px;
+      }
+      h3 {
+        margin-top: 0;
+      }
+      button {
+        padding: 7px 12px;
+        margin: 4px 4px 4px 0;
+        cursor: pointer;
+      }
+      .output {
+        background: #f4f4f4;
+        border: 1px solid #ddd;
+        padding: 10px;
+        border-radius: 5px;
+        margin-top: 8px;
+        min-height: 22px;
+      }
+      dialog {
+        border: none;
+        border-radius: 8px;
+        padding: 20px;
+        max-width: 350px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      }
+      dialog::backdrop {
+        background: rgba(0, 0, 0, 0.5);
+      }
+    </style>
+  </head>
+  <body>
+    <h2>All JavaScript Display Functions (Single File)</h2>
+
+    <!-- 1. DOM Text & HTML Output -->
+    <section>
+      <h3>
+        1. Writing to HTML Elements (<code>innerHTML</code>,
+        <code>innerText</code>, <code>textContent</code>)
+      </h3>
+      <button onclick="useInnerHTML()">innerHTML</button>
+      <button onclick="useInnerText()">innerText</button>
+      <button onclick="useTextContent()">textContent</button>
+      <div id="domBox" class="output">Output appears here...</div>
+    </section>
+
+    <!-- 2. Browser Popup Dialogs -->
+    <section>
+      <h3>
+        2. Browser Popup Dialogs (<code>alert</code>, <code>confirm</code>,
+        <code>prompt</code>)
+      </h3>
+      <button onclick="useAlert()">alert()</button>
+      <button onclick="useConfirm()">confirm()</button>
+      <button onclick="usePrompt()">prompt()</button>
+      <div id="popupBox" class="output">Popup result appears here...</div>
+    </section>
+
+    <!-- 3. Developer Console -->
+    <section>
+      <h3>3. Developer Console (Press <code>F12</code> → Console)</h3>
+      <button onclick="useConsole()">
+        Run console.log / warn / error / table
+      </button>
+    </section>
+
+    <!-- 4. Direct Output & Print -->
+    <section>
+      <h3>4. Direct Document Output & Browser Print</h3>
+      <button onclick="window.print()">window.print()</button>
+      <button onclick="useDocWrite()">
+        document.write() (Overwrites Page)
+      </button>
+    </section>
+
+    <!-- 5. Structured Data, Visibility & Modals -->
+    <section>
+      <h3>5. Structured Data, Element Visibility &amp; Custom Modal</h3>
+      <button onclick="useJSONStringify()">JSON.stringify()</button>
+      <button onclick="useArrayRender()">Render Array (.map)</button>
+      <button onclick="useStyleDisplay()">Toggle style.display</button>
+      <button onclick="document.getElementById('myModal').showModal()">
+        dialog.showModal()
+      </button>
+
+      <div id="dataBox" class="output">Structured data appears here...</div>
+      <div id="visibilityBox" class="output" style="background: #e0f2fe">
+        Toggle box (style.display)
+      </div>
+
+      <dialog id="myModal">
+        <h4>Custom &lt;dialog&gt; Modal</h4>
+        <p>Modern HTML/JS modal dialog.</p>
+        <button onclick="document.getElementById('myModal').close()">
+          Close
+        </button>
+      </dialog>
+    </section>
+
+    <script>
+      // 1. DOM Output
+      function useInnerHTML() {
+        document.getElementById("domBox").innerHTML =
+          "<strong>Bold HTML</strong> rendered via <code>innerHTML</code>!";
+      }
+      function useInnerText() {
+        document.getElementById("domBox").innerText =
+          "<strong>Tags ignored</strong>: Visible plain text via innerText.";
+      }
+      function useTextContent() {
+        document.getElementById("domBox").textContent =
+          "Raw plain text rendered via textContent.";
+      }
+
+      // 2. Browser Popups
+      function useAlert() {
+        alert("Data saved successfully!");
+      }
+      function useConfirm() {
+        const ok = confirm("Do you confirm this action?");
+        document.getElementById("popupBox").innerText =
+          `confirm() returned: ${ok}`;
+      }
+      function usePrompt() {
+        const name = prompt("Enter your name:", "Guest");
+        document.getElementById("popupBox").innerText =
+          name !== null
+            ? `prompt() returned: "${name}"`
+            : "prompt() canceled (null)";
+      }
+
+      // 3. Console Methods
+      function useConsole() {
+        console.log("console.log(): Standard message", 101);
+        console.warn("console.warn(): Warning message");
+        console.error("console.error(): Error message");
+        console.table([
+          { id: 1, name: "Asha", role: "Developer" },
+          { id: 2, name: "Ravi", role: "Designer" },
+        ]);
+        alert(
+          "Open Browser Console (F12) to view log, warn, error, and table!",
+        );
+      }
+
+      // 4. Direct Document Write
+      function useDocWrite() {
+        document.write(
+          "<h2>Overwritten by document.write()</h2><button onclick='location.reload()'>Reload Page</button>",
+        );
+      }
+
+      // 5. Structured Data & Visibility
+      function useJSONStringify() {
+        const user = { id: 1, name: "Alex", skills: ["JS", "SQL"] };
+        document.getElementById("dataBox").innerHTML =
+          `<pre>${JSON.stringify(user, null, 2)}</pre>`;
+      }
+      function useArrayRender() {
+        const items = ["HTML", "CSS", "JavaScript"];
+        document.getElementById("dataBox").innerHTML =
+          `<ul>${items.map((i) => `<li>${i}</li>`).join("")}</ul>`;
+      }
+      function useStyleDisplay() {
+        const box = document.getElementById("visibilityBox");
+        box.style.display = box.style.display === "none" ? "block" : "none";
+      }
+    </script>
+  </body>
+</html>
