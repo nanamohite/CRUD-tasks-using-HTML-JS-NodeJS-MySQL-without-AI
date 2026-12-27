@@ -1,7 +1,7 @@
 <html>
   <head>
     <title>CRUD Tasks using HTML JS NodeJS MySQL</title>
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
   </head>
   <body>
     <form method="post" id="regId" onsubmit="return ValidateForm(event)">
@@ -11,6 +11,20 @@
         <input type="password" name ="password" id ="password" placeholder="Password"><br><br>
         <input type="submit" value="Submit"><br>
     </form>
+
+    <h2>Registered users</h2>
+    <button type="button" id="loadUsersButton">Load users</button>
+    <p id="usersStatus" aria-live="polite"></p>
+    <table>
+        <thead>
+            <tr>
+                <th>First name</th>
+                <th>Last name</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+        <tbody id="usersTableBody"></tbody>
+    </table>
 
   </body>
 </html>

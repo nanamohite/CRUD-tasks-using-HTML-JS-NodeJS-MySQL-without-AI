@@ -20,10 +20,9 @@ db.connect((error)=>{
 
 app.post("/register",(request,response)=>{
     const {firstname,lastname,email,password}=request.body;
-    console.log(request.body);
+    // console.log(request.body);
     const insSql="INSERT INTO users(firstname,lastname,email,password) VALUES(?,?,?,?)";
-    // console.log("=========================================");
-    // console.log("Yenu?",insSql);
+
     db.query(insSql, [firstname,lastname,email,password], (error,result)=>{
         if(error) {
             console.error(error);
@@ -36,6 +35,20 @@ app.post("/register",(request,response)=>{
         });
     });
 
+})
+
+app.get("/users",(request,response)=>{
+    const selectSql="SELECT firstname,lastname,email FROM users";
+
+    db.query(selectSql, (error,results)=>{
+        if(error) {
+            console.error(error);
+            return response.status(500).json({
+                message:"Database error"
+            });
+        }
+        response.json(results);
+    });
 })
 
 app.listen(3000,()=>{
