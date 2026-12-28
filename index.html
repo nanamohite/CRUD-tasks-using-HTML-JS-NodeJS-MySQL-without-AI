@@ -1,30 +1,138 @@
-<html>
+<!doctype html>
+<html lang="en">
   <head>
-    <title>CRUD Tasks using HTML JS NodeJS MySQL</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <title>People — Member directory</title>
+    <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
   </head>
   <body>
-    <form method="post" id="regId" onsubmit="return ValidateForm(event)">
-        <input type="text" name="firstname" id ="firstName" placeholder="First Name"> <br><br>
-        <input type="text" name="lastname" id ="lastName" placeholder="Last Name"><br><br>
-        <input type="email" name="emailId" id ="emailId" placeholder="Email ID"><br> <br>
-        <input type="password" name ="password" id ="password" placeholder="Password"><br><br>
-        <input type="submit" value="Submit"><br>
-    </form>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="People directory home">
+          <span class="brand-mark" aria-hidden="true">P</span>
+          <span>people<span class="brand-period">.</span></span>
+        </a>
+        <span class="topbar-note"><span class="live-dot"></span> Your member directory</span>
+      </header>
 
-    <h2>Registered users</h2>
-    <button type="button" id="loadUsersButton">Load users</button>
-    <p id="usersStatus" aria-live="polite"></p>
-    <table>
-        <thead>
-            <tr>
-                <th>First name</th>
-                <th>Last name</th>
-                <th>Email</th>
-            </tr>
-        </thead>
-        <tbody id="usersTableBody"></tbody>
-    </table>
+      <section class="intro">
+        <p class="eyebrow">MEMBER MANAGEMENT</p>
+        <h1>A little more <span>connected.</span></h1>
+        <p class="intro-copy">Create and manage your people, all in one place.</p>
+      </section>
 
+      <section class="workspace" aria-label="Member management">
+        <aside class="card register-card">
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow">GET STARTED</p>
+              <h2>Add a member</h2>
+            </div>
+            <span class="heading-icon" aria-hidden="true">＋</span>
+          </div>
+          <p class="card-copy">Fill in the details below to add someone to your directory.</p>
+
+          <form id="registerForm" novalidate>
+            <label for="firstName">First name</label>
+            <input id="firstName" name="firstname" type="text" autocomplete="given-name" maxlength="80" placeholder="e.g. Alex" required />
+            <label for="lastName">Last name</label>
+            <input id="lastName" name="lastname" type="text" autocomplete="family-name" maxlength="80" placeholder="e.g. Morgan" required />
+            <label for="emailId">Email address</label>
+            <input id="emailId" name="email" type="email" autocomplete="email" maxlength="254" placeholder="alex@example.com" required />
+            <label for="password">Password</label>
+            <div class="password-field">
+              <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="At least 8 characters" required />
+              <button id="passwordToggle" class="password-toggle" type="button" aria-label="Show password" aria-controls="password" aria-pressed="false">
+                <svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" />
+                  <circle cx="12" cy="12" r="2.5" />
+                </svg>
+                <svg class="eye-closed" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10.8 10.8 0 0 1 12 5c6 0 9.5 7 9.5 7a16 16 0 0 1-3.2 4.2M6.6 6.6C3.9 8.4 2.5 12 2.5 12s3.5 7 9.5 7a10.5 10.5 0 0 0 3.2-.5" />
+                </svg>
+              </button>
+            </div>
+            <p class="field-hint">Passwords are stored securely as one-way hashes.</p>
+            <button class="button button-primary button-full" type="submit">
+              <span>Add member</span><span aria-hidden="true">→</span>
+            </button>
+          </form>
+          <p id="formStatus" class="status-message" role="status" aria-live="polite"></p>
+        </aside>
+
+        <section class="card directory-card" aria-labelledby="directoryHeading">
+          <div class="card-heading directory-heading">
+            <div>
+              <p class="eyebrow">YOUR DIRECTORY</p>
+              <h2 id="directoryHeading">Members <span id="memberCount" class="count-badge">0</span></h2>
+            </div>
+            <button id="refreshButton" class="button button-quiet" type="button" aria-label="Refresh member list">
+              <span aria-hidden="true">↻</span> Refresh
+            </button>
+          </div>
+          <p id="directoryStatus" class="directory-status" role="status" aria-live="polite">Loading members…</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">FIRST NAME</th>
+                  <th scope="col">LAST NAME</th>
+                  <th scope="col">EMAIL ADDRESS</th>
+                  <th scope="col" class="actions-heading">ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody"></tbody>
+            </table>
+          </div>
+          <div id="emptyState" class="empty-state" hidden>
+            <span class="empty-icon" aria-hidden="true">✳</span>
+            <h3>Your directory starts here</h3>
+            <p>Add your first member using the form.</p>
+          </div>
+        </section>
+      </section>
+      <footer>Simple people management <span>·</span> Secure by design</footer>
+    </main>
+
+    <dialog id="editDialog" class="edit-dialog" aria-labelledby="editHeading">
+      <form id="editForm" novalidate>
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">MEMBER DETAILS</p>
+            <h2 id="editHeading">Edit member</h2>
+          </div>
+          <button id="closeEditButton" class="dialog-close" type="button" aria-label="Close dialog">×</button>
+        </div>
+        <input id="editId" name="id" type="hidden" />
+        <label for="editFirstName">First name</label>
+        <input id="editFirstName" name="firstname" type="text" maxlength="80" autocomplete="given-name" required />
+        <label for="editLastName">Last name</label>
+        <input id="editLastName" name="lastname" type="text" maxlength="80" autocomplete="family-name" required />
+        <label for="editEmail">Email address</label>
+        <input id="editEmail" name="email" type="email" maxlength="254" autocomplete="email" required />
+        <label for="editPassword">New password <span class="optional-label">OPTIONAL</span></label>
+        <div class="password-field">
+          <input id="editPassword" name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="Leave blank to keep current" />
+          <button id="editPasswordToggle" class="password-toggle" type="button" aria-label="Show password" aria-controls="editPassword" aria-pressed="false">
+            <svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" />
+              <circle cx="12" cy="12" r="2.5" />
+            </svg>
+            <svg class="eye-closed" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10.8 10.8 0 0 1 12 5c6 0 9.5 7 9.5 7a16 16 0 0 1-3.2 4.2M6.6 6.6C3.9 8.4 2.5 12 2.5 12s3.5 7 9.5 7a10.5 10.5 0 0 0 3.2-.5" />
+            </svg>
+          </button>
+        </div>
+        <p class="field-hint">Leave the password blank to keep it unchanged.</p>
+        <p id="editStatus" class="status-message" role="status" aria-live="polite"></p>
+        <div class="dialog-actions">
+          <button id="cancelEditButton" class="button button-quiet" type="button">Cancel</button>
+          <button class="button button-primary" type="submit">Save changes <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+    </dialog>
   </body>
 </html>
